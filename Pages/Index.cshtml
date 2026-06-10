@@ -1,0 +1,94 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Upload Data";
+}
+
+<section class="hero">
+    <h1>Student Support Insights Tool</h1>
+    <p class="sub">Capture learner survey data, validate it, and turn it into practical support recommendations.</p>
+</section>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert @(Model.Success ? "alert-ok" : "alert-warn")">@Model.Message</div>
+}
+
+<div class="grid-2">
+    <div class="card">
+        <h2>1 · Upload survey data</h2>
+        <p class="muted">Upload a CSV export of the learner support survey. Expected columns: Learner ID, Age Band,
+            Province, Device Access, Internet Access, Digital/Programming/AI confidence (1–5),
+            Employment Status, Support Need, Attendance Risk, Notes.</p>
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="Upload" accept=".csv" class="file-input" />
+            <div class="btn-row">
+                <button type="submit" asp-page-handler="Upload" class="btn btn-primary">Upload &amp; validate</button>
+                <button type="submit" asp-page-handler="Sample" class="btn btn-ghost">Load sample dataset</button>
+            </div>
+        </form>
+
+        @if (Model.Validation is not null)
+        {
+            <form id="clearForm" method="post" style="margin-top:.75rem;">
+                <button type="button" onclick="confirmClear()" class="btn btn-link">Clear loaded data</button>
+            </form>
+        }
+    </div>
+
+    <div class="card ethics">
+        <h2>Privacy &amp; responsible use</h2>
+        <p><strong>This prototype processes synthetic or anonymised data only.</strong> Do not upload real
+            personal information unless explicit, informed consent has been obtained.</p>
+        <ul>
+            <li><strong>Consent:</strong> learners must be told what data is collected and why before it is captured.</li>
+            <li><strong>Minimisation:</strong> only fields needed to identify support needs are collected.</li>
+            <li><strong>Human review:</strong> risk flags are decision-support, not decisions. A facilitator
+                reviews every flag before any action is taken.</li>
+            <li><strong>No automated penalties:</strong> the tool never restricts access or removes learners automatically.</li>
+        </ul>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmClear() {
+            if (confirm('Are you sure you want to clear all loaded data? This cannot be undone.')) {
+                document.getElementById('clearForm').submit();
+            }
+        }
+    </script>
+}
+
+@if (Model.Validation is not null)
+{
+    <div class="card">
+        <h2>2 · Validation report</h2>
+        <div class="stat-row">
+            <div class="stat"><span class="stat-num">@Model.Validation.TotalRows</span><span class="stat-label">Total rows</span></div>
+            <div class="stat"><span class="stat-num">@Model.Validation.ValidRows</span><span class="stat-label">Valid rows</span></div>
+            <div class="stat"><span class="stat-num">@Model.Validation.Issues.Count</span><span class="stat-label">Errors</span></div>
+            <div class="stat"><span class="stat-num">@Model.Validation.Warnings.Count</span><span class="stat-label">Warnings</span></div>
+        </div>
+
+        @if (Model.Validation.Issues.Count > 0)
+        {
+            <h3 class="err-title">Errors (must fix)</h3>
+            <ul class="issue-list">
+                @foreach (var issue in Model.Validation.Issues.Take(50)) { <li class="err">@issue</li> }
+            </ul>
+        }
+        @if (Model.Validation.Warnings.Count > 0)
+        {
+            <h3 class="warn-title">Warnings</h3>
+            <ul class="issue-list">
+                @foreach (var w in Model.Validation.Warnings.Take(50)) { <li class="warn">@w</li> }
+            </ul>
+        }
+        @if (!Model.Validation.HasErrors)
+        {
+            <p class="ok-msg">✓ No blocking errors. <a asp-page="/Dashboard">Go to the dashboard →</a></p>
+        }
+    </div>
+}

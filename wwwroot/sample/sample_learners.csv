@@ -1,0 +1,51 @@
+Learner ID,Age Band,Province / Area,Device Access,Internet Access,Digital Confidence (1-5),Programming Confidence (1-5),AI Familiarity (1-5),Employment Status,Support Need,Attendance Risk,Notes
+L001,30-35,Western Cape,Laptop,Limited,3,2,2,Unemployed,Transport,Medium,"Regular attendee, positive attitude."
+L002,30-35,Mpumalanga,Laptop,Limited,4,1,1,Unemployed,Mentoring,Medium,"Works evenings, attends morning sessions only."
+L003,25-29,Western Cape,Phone only,Reliable,5,4,2,Employed part-time,"Data, Transport",Medium,Mentor meeting recommended by facilitator.
+L004,36+,Western Cape,Laptop,Limited,4,3,3,Unemployed,Mentoring,Low,Mentor meeting recommended by facilitator.
+L005,18-24,Western Cape,Laptop,Unstable,1,3,3,Employed part-time,"Data, Transport",Medium,Mentor meeting recommended by facilitator.
+L006,18-24,Limpopo,Phone only,Reliable,4,1,5,Under-employed,"Academic support, Mentoring",Medium,Needs additional academic support with Python basics.
+L007,18-24,Western Cape,Laptop,Limited,2,3,1,Unemployed,Transport,Medium,"No prior digital experience, progressing steadily."
+L008,18-24,Limpopo,Tablet,Unstable,2,3,3,Unemployed,"Data, Transport",Medium,Flagged connectivity issues in rural area.
+L009,30-35,Western Cape,Phone only,Limited,2,5,2,Unemployed,None,High,"No prior digital experience, progressing steadily."
+L010,18-24,Mpumalanga,Laptop,Limited,3,1,2,Unemployed,"Academic support, Mentoring",Medium,"No prior digital experience, progressing steadily."
+L011,18-24,Western Cape,Laptop,Limited,3,2,4,Employed part-time,None,Medium,"Shares device with siblings, limited study time at home."
+L012,18-24,Western Cape,Laptop,Limited,5,5,3,Employed part-time,"Transport, Data",Medium,Part-time job limits availability on Fridays.
+L013,25-29,Eastern Cape,Shared laptop,Reliable,2,5,4,Unemployed,Data,Low,"Completed optional readings, highly engaged."
+L014,18-24,Western Cape,Tablet,Reliable,4,5,1,Employed part-time,"Transport, Data",Low,Needs additional academic support with Python basics.
+L015,25-29,Mpumalanga,Shared laptop,Limited,1,1,5,Under-employed,"Academic support, Mentoring",High,"Very motivated, needs more advanced challenges."
+L016,18-24,Eastern Cape,Laptop,Unstable,1,3,5,Unemployed,Transport,Medium,"Completed optional readings, highly engaged."
+L017,30-35,Gauteng,Tablet,Limited,5,2,2,Under-employed,Academic support,Medium,Expressed interest in AI career path.
+L018,36+,Mpumalanga,Laptop,Limited,3,4,1,Unemployed,"Academic support, Mentoring",Low,Part-time job limits availability on Fridays.
+L019,36+,Gauteng,Laptop,Reliable,2,5,1,Unemployed,None,Low,"Completed optional readings, highly engaged."
+L020,18-24,Mpumalanga,Laptop,Reliable,4,5,2,Under-employed,"Transport, Data",Low,"Works evenings, attends morning sessions only."
+L021,25-29,Gauteng,Tablet,Unstable,4,3,4,Employed part-time,None,Low,"Very motivated, needs more advanced challenges."
+L022,18-24,Gauteng,Laptop,Unstable,1,5,5,Unemployed,Mentoring,Low,Struggles with afternoon sessions due to transport.
+L023,18-24,Western Cape,Laptop,Reliable,1,3,1,Employed part-time,Mentoring,Low,"Strong prior coding experience, excels in group work."
+L024,30-35,Limpopo,Laptop,Limited,2,5,5,Employed part-time,Mentoring,Medium,Mentor meeting recommended by facilitator.
+L025,25-29,Eastern Cape,Laptop,Reliable,1,4,3,Employed part-time,"Transport, Data",Low,"Relies on mobile data, often disconnects during live sessions."
+L026,36+,Western Cape,Tablet,Limited,1,1,4,Under-employed,Transport,High,"Works evenings, attends morning sessions only."
+L027,18-24,Gauteng,Phone only,Unstable,2,4,2,Under-employed,None,Medium,"Works evenings, attends morning sessions only."
+L028,36+,Western Cape,Phone only,Limited,1,1,5,Unemployed,Transport,High,Part-time job limits availability on Fridays.
+L029,36+,Gauteng,Laptop,Unstable,4,4,2,Employed part-time,Data,Low,"Shares device with siblings, limited study time at home."
+L030,25-29,Western Cape,Phone only,Unstable,4,3,4,Employed part-time,None,Medium,"Shares device with siblings, limited study time at home."
+L031,18-24,Gauteng,Laptop,Reliable,5,5,1,Under-employed,Data,Low,Struggles with afternoon sessions due to transport.
+L032,25-29,Limpopo,Phone only,Limited,2,1,5,Unemployed,Academic support,High,"Very motivated, needs more advanced challenges."
+L033,25-29,Western Cape,Tablet,Reliable,4,1,5,Unemployed,Data,Low,Needs additional academic support with Python basics.
+L034,18-24,Eastern Cape,Tablet,Limited,5,5,3,Under-employed,Mentoring,Low,"Regular attendee, positive attitude."
+L035,30-35,KwaZulu-Natal,Laptop,Unstable,4,2,3,Employed part-time,"Academic support, Mentoring",Low,Part-time job limits availability on Fridays.
+L036,36+,Western Cape,Laptop,Unstable,5,5,1,Unemployed,Mentoring,Low,Expressed interest in AI career path.
+L037,18-24,Western Cape,Shared laptop,Reliable,2,3,3,Unemployed,None,Low,"Completed optional readings, highly engaged."
+L038,25-29,Gauteng,Phone only,Limited,5,1,5,Under-employed,Transport,High,Part-time job limits availability on Fridays.
+L039,18-24,Gauteng,Laptop,Reliable,5,2,3,Under-employed,Mentoring,Low,Flagged connectivity issues in rural area.
+L040,18-24,Gauteng,Tablet,Limited,3,5,4,Under-employed,Data,Low,"Very motivated, needs more advanced challenges."
+L041,30-35,Eastern Cape,Shared laptop,Reliable,1,3,2,Under-employed,Academic support,Low,Flagged connectivity issues in rural area.
+L042,25-29,Mpumalanga,Tablet,Unstable,5,1,1,Unemployed,Academic support,Low,Expressed interest in AI career path.
+L043,18-24,KwaZulu-Natal,Phone only,Limited,2,4,2,Unemployed,"Data, Transport",High,Reported feeling overwhelmed in week 1.
+L044,36+,Western Cape,Shared laptop,Reliable,2,1,3,Employed part-time,"Transport, Data",Medium,Needs additional academic support with Python basics.
+L045,30-35,Western Cape,Laptop,Reliable,2,4,1,Unemployed,"Academic support, Mentoring",Low,Mentor meeting recommended by facilitator.
+L046,25-29,Gauteng,Shared laptop,Reliable,1,4,1,Employed part-time,Mentoring,Low,"Works evenings, attends morning sessions only."
+L047,36+,Limpopo,Shared laptop,Unstable,2,2,1,Unemployed,"Transport, Data",High,Reported feeling overwhelmed in week 1.
+L048,18-24,Western Cape,Shared laptop,Unstable,5,4,5,Under-employed,Data,Low,"Very motivated, needs more advanced challenges."
+L049,18-24,Western Cape,Phone only,Unstable,1,1,5,Employed part-time,"Academic support, Mentoring",High,Flagged connectivity issues in rural area.
+L050,36+,KwaZulu-Natal,Phone only,Limited,5,1,4,Employed part-time,Mentoring,High,"Strong prior coding experience, excels in group work."

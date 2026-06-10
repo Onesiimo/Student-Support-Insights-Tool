@@ -1,0 +1,134 @@
+@page
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@if (!Model.HasData)
+{
+    <div class="card">
+        <h2>No data loaded</h2>
+        <p>Upload a dataset first. <a asp-page="/Index">Go to upload →</a></p>
+    </div>
+}
+else
+{
+    var a = Model.Analysis!;
+
+    <section class="hero compact">
+        <h1>Insights Dashboard</h1>
+        <p class="sub">@a.TotalLearners learners analysed</p>
+    </section>
+
+    <!-- KPI strip -->
+    <div class="stat-row">
+        <div class="stat kpi-danger"><span class="stat-num">@a.HighRiskCount</span><span class="stat-label">High risk</span></div>
+        <div class="stat kpi-warn"><span class="stat-num">@a.MediumRiskCount</span><span class="stat-label">Medium risk</span></div>
+        <div class="stat"><span class="stat-num">@a.AvgDigitalConfidence.ToString("0.0")/5</span><span class="stat-label">Avg digital conf.</span></div>
+        <div class="stat"><span class="stat-num">@a.AvgAiFamiliarity.ToString("0.0")/5</span><span class="stat-label">Avg AI familiarity</span></div>
+    </div>
+
+    <!-- Charts (≥3 visualisations) -->
+    <div class="grid-2">
+        <div class="card"><h3>Attendance risk distribution</h3><canvas id="riskChart"></canvas></div>
+        <div class="card"><h3>Internet access</h3><canvas id="internetChart"></canvas></div>
+        <div class="card"><h3>Device access</h3><canvas id="deviceChart"></canvas></div>
+        <div class="card"><h3>Support needs requested</h3><canvas id="supportChart"></canvas></div>
+    </div>
+    <div class="card"><h3>Average confidence scores (1–5)</h3><canvas id="confidenceChart" height="90"></canvas></div>
+
+    <!-- Insights -->
+    <div class="card">
+        <h2>Key insights</h2>
+        <ol class="insight-list">
+            @foreach (var i in a.Insights) { <li>@i</li> }
+        </ol>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="card rec-card">
+        <h2>Recommendations for programme staff</h2>
+        <ol class="rec-list">
+            @foreach (var rec in a.Recommendations) { <li>@rec</li> }
+        </ol>
+    </div>
+
+    <!-- Risk flag table -->
+    <div class="card">
+        <h2>High-risk learners flagged for support (@a.HighRiskCount)</h2>
+        @if (a.HighRiskLearners.Count == 0)
+        {
+            <p class="muted">No learners are currently flagged as high risk.</p>
+        }
+        else
+        {
+            <table class="data-table">
+                <thead>
+                    <tr><th>ID</th><th>Risk</th><th>Internet</th><th>Device</th><th>Prog. conf.</th><th>Support need</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var l in a.HighRiskLearners)
+                {
+                    <tr>
+                        <td>@l.LearnerId</td>
+                        <td><span class="badge badge-@(l.AttendanceRisk.ToLower())">@l.AttendanceRisk</span></td>
+                        <td>@l.InternetAccess</td>
+                        <td>@l.DeviceAccess</td>
+                        <td>@l.ProgrammingConfidence</td>
+                        <td>@l.SupportNeed</td>
+                        <td class="notes-cell">@l.Notes</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        }
+        <p class="muted small">Flags are decision-support only. A facilitator must review each case before acting.</p>
+    </div>
+
+    <p><a asp-page="/Export" class="btn btn-primary">Export findings →</a></p>
+}
+
+@section Scripts {
+    @if (Model.HasData)
+    {
+        <script>
+            const palette = ['#2563eb','#16a34a','#f59e0b','#dc2626','#7c3aed','#0891b2','#db2777'];
+            const riskColors = { 'Low':'#16a34a','Medium':'#f59e0b','High':'#dc2626','Unknown':'#9ca3af' };
+
+            function bar(id, raw, color) {
+                const d = JSON.parse(raw);
+                new Chart(document.getElementById(id), {
+                    type: 'bar',
+                    data: { labels: d.labels, datasets: [{ data: d.values,
+                        backgroundColor: d.labels.map((l,i) => (color && color[l]) || palette[i % palette.length]) }] },
+                    options: { animation: { duration: 800, easing: 'easeInOutQuart' }, plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+                });
+            }
+            function doughnut(id, raw, color) {
+                const d = JSON.parse(raw);
+                new Chart(document.getElementById(id), {
+                    type: 'doughnut',
+                    data: { labels: d.labels, datasets: [{ data: d.values,
+                        backgroundColor: d.labels.map((l,i) => (color && color[l]) || palette[i % palette.length]) }] },
+                    options: { animation: { duration: 800, easing: 'easeInOutQuart' }, plugins: { legend: { position: 'bottom' } } }
+                });
+            }
+
+            doughnut('riskChart', @Html.Raw(Json.Serialize(Model.RiskJson)), riskColors);
+            doughnut('internetChart', @Html.Raw(Json.Serialize(Model.InternetJson)));
+            bar('deviceChart', @Html.Raw(Json.Serialize(Model.DeviceJson)));
+            bar('supportChart', @Html.Raw(Json.Serialize(Model.SupportJson)));
+
+            (function(){
+                const d = JSON.parse(@Html.Raw(Json.Serialize(Model.ConfidenceJson)));
+                new Chart(document.getElementById('confidenceChart'), {
+                    type: 'bar',
+                    data: { labels: d.labels, datasets: [{ data: d.values, backgroundColor: palette }] },
+                    options: { animation: { duration: 800, easing: 'easeInOutQuart' }, indexAxis: 'y', plugins: { legend: { display: false } },
+                        scales: { x: { beginAtZero: true, max: 5 } } }
+                });
+            })();
+        </script>
+    }
+}

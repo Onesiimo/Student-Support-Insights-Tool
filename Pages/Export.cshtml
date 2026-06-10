@@ -1,0 +1,45 @@
+@page
+@model ExportModel
+@{
+    ViewData["Title"] = "Export";
+}
+
+@if (!Model.HasData)
+{
+    <div class="card">
+        <h2>No data loaded</h2>
+        <p>Upload a dataset first. <a asp-page="/Index">Go to upload →</a></p>
+    </div>
+}
+else
+{
+    <section class="hero compact">
+        <h1>Export findings</h1>
+        <p class="sub">Download a plain-text summary report, or copy it below.</p>
+    </section>
+
+    <div class="card">
+        <div class="btn-row">
+            <a asp-page-handler="Download" class="btn btn-primary">Download report (.txt)</a>
+            <button type="button" class="btn btn-ghost" onclick="copyReport()">Copy to clipboard</button>
+        </div>
+        <pre id="reportText" class="report-pre">@Model.ReportText</pre>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function copyReport() {
+            const t = document.getElementById('reportText').innerText;
+            navigator.clipboard.writeText(t).then(() => showToast('Report copied to clipboard!', 'success')).catch(() => showToast('Failed to copy', 'error'));
+        }
+    </script>
+}
